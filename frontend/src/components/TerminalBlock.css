@@ -1,0 +1,168 @@
+.terminal-block {
+    background: var(--bg-terminal);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.terminal-block:hover {
+    border-color: var(--comment);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Header */
+.terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.dot-red {
+    background: var(--red);
+    opacity: 0.85;
+}
+
+.dot-yellow {
+    background: var(--yellow);
+    opacity: 0.85;
+}
+
+.dot-green {
+    background: var(--green);
+    opacity: 0.85;
+}
+
+.terminal-title-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.terminal-title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.terminal-lang {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.07);
+    flex-shrink: 0;
+}
+
+/* Actions */
+.terminal-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.btn-icon {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+    padding: 3px 8px;
+    transition: all var(--transition);
+    line-height: 1;
+}
+
+.btn-icon:hover {
+    background: var(--bg-hover);
+    border-color: var(--border);
+}
+
+.btn-copy:hover {
+    color: var(--green);
+}
+
+.btn-edit:hover {
+    color: var(--cyan);
+}
+
+.btn-delete:hover {
+    color: var(--red);
+}
+
+.btn-confirm-delete {
+    color: var(--red) !important;
+    font-weight: 700;
+}
+
+.btn-cancel {
+    color: var(--comment);
+}
+
+/* Body */
+.terminal-body {
+    overflow-x: auto;
+    max-height: 320px;
+    overflow-y: auto;
+}
+
+.terminal-code {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--fg);
+    padding: 16px 20px;
+    white-space: pre;
+    tab-size: 2;
+}
+
+/* Footer */
+.terminal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border-top: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag {
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 100px;
+    background: rgba(189, 147, 249, 0.12);
+    color: var(--purple);
+    border: 1px solid rgba(189, 147, 249, 0.25);
+    font-family: var(--font-mono);
+}
+
+.terminal-date {
+    font-size: 0.72rem;
+    color: var(--comment);
+}
