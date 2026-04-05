@@ -103,7 +103,7 @@
 
 .modal-close:hover {
     color: var(--red);
-    background: rgba(255, 85, 85, 0.1);
+    background: rgba(255, 255, 255, 0.1);
 }
 
 /* Form */
@@ -115,8 +115,8 @@
 }
 
 .form-error {
-    background: rgba(255, 85, 85, 0.1);
-    border: 1px solid rgba(255, 85, 85, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     border-radius: var(--radius-sm);
     color: var(--red);
     padding: 10px 14px;
@@ -165,8 +165,8 @@
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    border-color: var(--purple);
-    box-shadow: 0 0 0 3px rgba(189, 147, 249, 0.15);
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
 }
 
 .form-group textarea {
@@ -202,13 +202,13 @@
 }
 
 .btn-primary {
-    background: var(--purple);
+    background: var(--red);
     color: var(--bg);
 }
 
 .btn-primary:hover {
     background: #c9a5ff;
-    box-shadow: 0 0 18px rgba(189, 147, 249, 0.3);
+    box-shadow: 0 0 18px rgba(255, 255, 255, 0.3);
 }
 
 .btn-primary:disabled {

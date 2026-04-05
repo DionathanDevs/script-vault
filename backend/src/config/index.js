@@ -6,11 +6,11 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const config = {
     env: process.env.NODE_ENV || 'development',
-    port: parseInt(process.env.PORT || '3001', 10),
+    port: parseInt(process.env.SCRIPT_ENV_PORT || process.env.PORT || '3001', 10),
     db: {
         client: 'sqlite3',
         connection: {
-            filename: process.env.DB_PATH || join(__dirname, '../../data/db.sqlite'),
+            filename: process.env.SCRIPT_DB_PATH || join(__dirname, '../../data/db.sqlite'),
         },
         pool: {
             min: 1,

@@ -1,5 +1,7 @@
 .terminal-block {
-    background: var(--bg-terminal);
+    background: rgba(40, 42, 54, 0.85);
+    /* transparecy of var(--bg-terminal) */
+    backdrop-filter: blur(8px);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     overflow: hidden;
@@ -8,7 +10,7 @@
 
 .terminal-block:hover {
     border-color: var(--comment);
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
 }
 
 /* Header */
@@ -103,11 +105,42 @@
 }
 
 .btn-edit:hover {
-    color: var(--cyan);
+    color: var(--red);
 }
 
 .btn-delete:hover {
     color: var(--red);
+}
+
+.btn-run:hover {
+    color: var(--yellow);
+}
+
+.btn-run.running {
+    color: var(--yellow);
+    animation: pulse 1.5s infinite;
+}
+
+.btn-run.success {
+    color: var(--green);
+}
+
+.btn-run.error {
+    color: var(--red);
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+    }
 }
 
 .btn-confirm-delete {
@@ -136,6 +169,45 @@
     tab-size: 2;
 }
 
+/* Script Output */
+.terminal-output-area {
+    border-top: 1px dashed var(--border);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.terminal-output-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 14px;
+    font-size: 0.72rem;
+    color: var(--comment);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.terminal-output-content {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--fg);
+    padding: 0 14px 14px 14px;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.btn-clear {
+    font-size: 0.7rem;
+    padding: 2px;
+}
+
+.btn-clear:hover {
+    color: var(--red);
+}
+
 /* Footer */
 .terminal-footer {
     display: flex;
@@ -156,9 +228,9 @@
     font-size: 0.7rem;
     padding: 2px 8px;
     border-radius: 100px;
-    background: rgba(189, 147, 249, 0.12);
-    color: var(--purple);
-    border: 1px solid rgba(189, 147, 249, 0.25);
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--red);
+    border: 1px solid rgba(255, 255, 255, 0.25);
     font-family: var(--font-mono);
 }
 

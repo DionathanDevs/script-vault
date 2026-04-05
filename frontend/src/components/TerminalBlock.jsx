@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+import { dracula } from 'react-syntax-highlighter/dist/esm/styles/prism';
 import './TerminalBlock.css';
 
 const LANGUAGE_COLORS = {
@@ -19,8 +21,10 @@ const LANGUAGE_COLORS = {
 export default function TerminalBlock({ item, onEdit, onDelete }) {
     const [copied, setCopied] = useState(false);
     const [confirmDelete, setConfirmDelete] = useState(false);
+    const [runningStatus, setRunningStatus] = useState(null);
+    const [scriptOutput, setScriptOutput] = useState("");
 
-    const langColor = LANGUAGE_COLORS[item.language?.toLowerCase()] || '#bd93f9';
+    const langColor = LANGUAGE_COLORS[item.language?.toLowerCase()] || '#ffffff';
 
     const handleCopy = async () => {
         try {
@@ -30,6 +34,32 @@ export default function TerminalBlock({ item, onEdit, onDelete }) {
         } catch {
             /* fallback */
         }
+    };
+
+    const handleRunScript = async () => {
+        if (!window.electronAPI) {
+            alert('Electron API não encontrada. Rodando no browser?');
+            return;
+        }
+        setRunningStatus('running');
+        setScriptOutput("Rodando script...");
+        try {
+            const result = await window.electronAPI.runPowershell(item.content);
+            if (result.success) {
+                setRunningStatus('success');
+                setScriptOutput(result.output || "Sucesso (sem output).");
+            } else {
+                setRunningStatus('error');
+                let errString = result.output || result.stderr || "Erro desconhecido.";
+                setScriptOutput(errString);
+                console.error("Shell Error:", result.output);
+            }
+        } catch (error) {
+            setRunningStatus('error');
+            setScriptOutput(`Execution Exception: ${error.message}`);
+            console.error("Script Execution Error:", error);
+        }
+        setTimeout(() => setRunningStatus(null), 3000);
     };
 
     const tags = item.tags ? item.tags.split(',').map((t) => t.trim()).filter(Boolean) : [];
@@ -52,6 +82,13 @@ export default function TerminalBlock({ item, onEdit, onDelete }) {
                     )}
                 </div>
                 <div className="terminal-actions">
+                    <button
+                        className={`btn-icon btn-run ${runningStatus || ''}`}
+                        onClick={handleRunScript}
+                        title="Run Script (PowerShell)"
+                    >
+                        {runningStatus === 'running' ? '⏳' : runningStatus === 'success' ? '✔' : runningStatus === 'error' ? '✖' : '▶'}
+                    </button>
                     <button className="btn-icon btn-copy" onClick={handleCopy} title="Copy">
                         {copied ? '✓' : '⎘'}
                     </button>
@@ -70,9 +107,27 @@ export default function TerminalBlock({ item, onEdit, onDelete }) {
             </div>
 
             {/* Code body */}
-            <div className="terminal-body">
-                <pre className="terminal-code"><code>{item.content}</code></pre>
+            <div className="terminal-body" style={{ background: 'var(--bg-terminal)' }}>
+                <SyntaxHighlighter
+                    language={item.language?.toLowerCase() || 'text'}
+                    style={dracula}
+                    customStyle={{ background: 'transparent', padding: '16px 20px', margin: 0, fontSize: '0.85rem' }}
+                    wrapLines={true}
+                >
+                    {item.content}
+                </SyntaxHighlighter>
             </div>
+
+            {/* Script Output Area */}
+            {scriptOutput && (
+                <div className="terminal-output-area">
+                    <div className="terminal-output-header">
+                        <span>Output</span>
+                        <button className="btn-icon btn-clear" onClick={() => setScriptOutput("")} title="Clear Output">✕</button>
+                    </div>
+                    <pre className="terminal-output-content">{scriptOutput}</pre>
+                </div>
+            )}
 
             {/* Footer */}
             <div className="terminal-footer">

@@ -27,7 +27,6 @@
 
 .brand-icon {
     font-size: 1.8rem;
-    filter: drop-shadow(0 0 10px var(--purple));
 }
 
 .brand-name {
@@ -35,10 +34,6 @@
     font-weight: 700;
     color: var(--fg);
     letter-spacing: -0.5px;
-    background: linear-gradient(135deg, var(--purple), var(--cyan));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
 }
 
 .brand-sub {
@@ -51,19 +46,18 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    background: var(--purple);
+    background: var(--fg);
     color: var(--bg);
     border: none;
     border-radius: var(--radius-sm);
-    font-weight: 700;
+    font-weight: 600;
     font-size: 0.9rem;
-    padding: 10px 20px;
+    padding: 8px 16px;
     transition: all var(--transition);
 }
 
 .btn-new:hover {
-    background: #c9a5ff;
-    box-shadow: 0 0 22px rgba(189, 147, 249, 0.35);
+    background: #d4d4d8;
     transform: translateY(-1px);
 }
 
@@ -145,8 +139,8 @@
 }
 
 .search-input:focus {
-    border-color: var(--purple);
-    box-shadow: 0 0 0 3px rgba(189, 147, 249, 0.12);
+    border-color: var(--fg);
+    box-shadow: 0 0 0 1px var(--fg);
 }
 
 .search-input::placeholder {
@@ -182,7 +176,7 @@
 }
 
 .sort-select:focus {
-    border-color: var(--purple);
+    border-color: var(--red);
 }
 
 /* ── Content ── */
@@ -202,7 +196,7 @@
 
 .results-count em {
     font-style: normal;
-    color: var(--purple);
+    color: var(--red);
 }
 
 .items-grid {
@@ -247,7 +241,7 @@
     width: 18px;
     height: 18px;
     border: 2px solid var(--border);
-    border-top-color: var(--purple);
+    border-top-color: var(--red);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
 }

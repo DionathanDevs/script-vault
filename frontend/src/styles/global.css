@@ -2,41 +2,56 @@
 
 /* ── Dracula Theme Tokens ── */
 :root {
-  --bg:         #1a1b26;
-  --bg-card:    #21222c;
-  --bg-terminal:#282a36;
-  --bg-hover:   #2d2f3f;
-  --surface:    #383a4e;
-  --border:     #44475a;
-  --comment:    #6272a4;
-  --fg:         #f8f8f2;
-  --fg-muted:   #a0aec0;
-  --cyan:       #8be9fd;
-  --green:      #50fa7b;
-  --orange:     #ffb86c;
-  --pink:       #ff79c6;
-  --purple:     #bd93f9;
-  --red:        #ff5555;
-  --yellow:     #f1fa8c;
+  --bg: #000000;
+  --bg-card: #0a0a0a;
+  --bg-terminal: #111111;
+  --bg-hover: #1a1a1a;
+  --surface: #171717;
+  --border: #27272a;
+  --comment: #71717a;
+  --fg: #fafafa;
+  --fg-muted: #a1a1aa;
 
-  --radius-sm:  6px;
-  --radius-md:  10px;
-  --radius-lg:  14px;
-  --shadow:     0 4px 24px rgba(0,0,0,0.4);
-  --shadow-sm:  0 2px 10px rgba(0,0,0,0.3);
+  --cyan: #ffffff;
+  --green: #ffffff;
+  --orange: #ffffff;
+  --pink: #ffffff;
+  --purple: #ffffff;
+  --red: #ffffff;
+  --yellow: #ffffff;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
   --transition: 0.18s ease;
 
-  --font-sans:  'Inter', system-ui, sans-serif;
-  --font-mono:  'JetBrains Mono', 'Fira Code', monospace;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
 /* ── Reset ── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-html { font-size: 16px; }
+html {
+  font-size: 16px;
+}
 
 body {
   background-color: var(--bg);
+  background-image: url('/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  /* Blend mode to help images blend into the B&W theme */
+  background-blend-mode: luminosity;
   color: var(--fg);
   font-family: var(--font-sans);
   min-height: 100vh;
@@ -44,21 +59,53 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-a { color: var(--cyan); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a {
+  color: var(--red);
+  text-decoration: none;
+}
 
-button { cursor: pointer; font-family: inherit; }
-input, textarea, select { font-family: inherit; }
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+}
 
 /* ── Scrollbar ── */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--comment); }
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--comment);
+}
 
 /* ── Utilities ── */
 .sr-only {
-  position: absolute; width: 1px; height: 1px;
-  padding: 0; overflow: hidden; clip: rect(0,0,0,0);
-  white-space: nowrap; border: 0;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

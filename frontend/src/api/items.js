@@ -1,4 +1,4 @@
-const BASE = '/api';
+const BASE = window.electron ? 'http://localhost:14144/api' : '/api';
 
 async function request(path, options = {}) {
     const res = await fetch(`${BASE}${path}`, {

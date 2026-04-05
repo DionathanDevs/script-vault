@@ -7,13 +7,13 @@ services:
     restart: unless-stopped
     environment:
       NODE_ENV: production
-      PORT: 3001
-      DB_PATH: /app/data/db.sqlite
-      CORS_ORIGIN: http://localhost:8080
+      SCRIPT_ENV_PORT: 3001
+      SCRIPT_DB_PATH: /app/data/db.sqlite
+      SCRIPT_CORS_ORIGIN: ${SCRIPT_CORS_ORIGIN:-http://localhost:8080}
     volumes:
       - sqlite_data:/app/data
     ports:
-      - "3001:3001"
+      - "${SCRIPT_ENV_PORT:-3001}:3001"
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:3001/health"]
       interval: 30s
@@ -28,7 +28,7 @@ services:
     container_name: scriptvault-frontend
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "${VITE_SCRIPT_PORT:-8080}:8080"
     depends_on:
       backend:
         condition: service_healthy

@@ -14,7 +14,7 @@ const createApp = () => {
     app.use(helmet());
     app.use(
         cors({
-            origin: process.env.CORS_ORIGIN || 'http://localhost:8080',
+            origin: process.env.SCRIPT_CORS_ORIGIN || 'http://localhost:5173',
             methods: ['GET', 'POST', 'PUT', 'DELETE'],
         }),
     );
